@@ -1,150 +1,22 @@
-
 const STORAGE_KEY = "g7_syllabus_tracker";
-
 let courses = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
 let activeCourseId = null;
 let activeFilter = "all";
-
 const app = document.getElementById("app");
-
-
-// ===============================
-// WELCOME PAGE
-// ===============================
-
-function createWelcomePage() {
-    let welcomePage = document.getElementById("welcome-page");
-
-    if (!welcomePage) {
-        welcomePage = document.createElement("section");
-        welcomePage.id = "welcome-page";
-
-        welcomePage.innerHTML = `
-            <div class="welcome-content">
-                <div class="welcome-logo">G7</div>
-
-                <h1>Welcome to Syllabus Tracker</h1>
-
-                <p>
-                    Organise your courses, track your syllabus,
-                    and study smarter.
-                </p>
-
-                <button id="get-started-btn">
-                    Get Started
-                </button>
-            </div>
-        `;
-
-        app.parentNode.insertBefore(welcomePage, app);
-    }
-
-    // Welcome page styling
-    welcomePage.style.cssText = `
-        min-height: 80vh;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        text-align: center;
-        padding: 30px 20px;
-        box-sizing: border-box;
-    `;
-
-    const content = welcomePage.querySelector(".welcome-content");
-
-    content.style.cssText = `
-        max-width: 600px;
-        width: 100%;
-    `;
-
-    const logo = welcomePage.querySelector(".welcome-logo");
-
-    logo.style.cssText = `
-        width: 70px;
-        height: 70px;
-        margin: 0 auto 25px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        background: #2563eb;
-        color: white;
-        border-radius: 18px;
-        font-size: 26px;
-        font-weight: 800;
-    `;
-
-    const heading = welcomePage.querySelector("h1");
-
-    heading.style.cssText = `
-        font-size: clamp(28px, 5vw, 42px);
-        margin-bottom: 15px;
-    `;
-
-    const paragraph = welcomePage.querySelector("p");
-
-    paragraph.style.cssText = `
-        font-size: 18px;
-        color: #64748b;
-        line-height: 1.6;
-        margin-bottom: 30px;
-    `;
-
-    const button = welcomePage.querySelector("#get-started-btn");
-
-    button.style.cssText = `
-        padding: 14px 30px;
-        background: #2563eb;
-        color: white;
-        border: none;
-        border-radius: 10px;
-        font-size: 16px;
-        font-weight: 600;
-        cursor: pointer;
-    `;
-
-    button.addEventListener("click", startApp);
-
-    app.style.display = "none";
-}
-
-
-// ===============================
-// START APPLICATION
-// ===============================
-
+const welcomePage = document.getElementById("welcome-page");
 function startApp() {
-    const welcomePage = document.getElementById("welcome-page");
-
     welcomePage.style.display = "none";
     app.style.display = "block";
 
     renderDashboard();
 }
-
-
-// ===============================
-// SAVE DATA
-// ===============================
-
 function saveData() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(courses));
 }
-
-
-// ===============================
-// GENERATE UNIQUE ID
-// ===============================
-
 function generateId() {
     return Date.now().toString() +
         Math.random().toString().slice(2, 7);
 }
-
-
-// ===============================
-// CALCULATE COURSE PROGRESS
-// ===============================
-
 function calculateProgress(course) {
     let totalTopics = 0;
     let completedTopics = 0;
@@ -173,11 +45,6 @@ function calculateProgress(course) {
         percentage: percentage
     };
 }
-
-
-// ===============================
-// CREATE COURSE
-// ===============================
 
 function createCourse(name) {
     if (name.trim() === "") {
@@ -208,10 +75,6 @@ function createCourse(name) {
     renderDashboard();
 }
 
-
-// ===============================
-// ADD TOPIC
-// ===============================
 
 function addTopic(courseId, unitId, topicName) {
     if (topicName.trim() === "") {
@@ -251,10 +114,6 @@ function addTopic(courseId, unitId, topicName) {
 }
 
 
-// ===============================
-// TOGGLE TOPIC COMPLETION
-// ===============================
-
 function toggleTopic(courseId, topicId) {
     let course = courses.find(function(c) {
         return c.id === courseId;
@@ -280,11 +139,6 @@ function toggleTopic(courseId, topicId) {
     renderCourse(courseId);
 }
 
-
-// ===============================
-// UPDATE TOPIC DIFFICULTY
-// ===============================
-
 function updateDifficulty(courseId, topicId, difficulty) {
     let course = courses.find(function(c) {
         return c.id === courseId;
@@ -308,12 +162,6 @@ function updateDifficulty(courseId, topicId, difficulty) {
 
     renderCourse(courseId);
 }
-
-
-// ===============================
-// UPDATE TOPIC NOTE
-// ===============================
-
 function updateNote(courseId, topicId, note) {
     let course = courses.find(function(c) {
         return c.id === courseId;
@@ -335,11 +183,6 @@ function updateNote(courseId, topicId, note) {
 
     saveData();
 }
-
-
-// ===============================
-// FILTER TOPICS
-// ===============================
 
 function getFilteredTopics(topics) {
     if (activeFilter === "all") {
@@ -368,10 +211,6 @@ function getFilteredTopics(topics) {
 }
 
 
-// ===============================
-// ESCAPE HTML
-// ===============================
-
 function escapeHTML(value) {
     return String(value).replace(/[&<>"']/g, function(character) {
         let entities = {
@@ -385,11 +224,6 @@ function escapeHTML(value) {
         return entities[character];
     });
 }
-
-
-// ===============================
-// RENDER DASHBOARD
-// ===============================
 
 function renderDashboard() {
     activeCourseId = null;
@@ -461,10 +295,6 @@ function renderDashboard() {
     app.innerHTML = html;
 }
 
-
-// ===============================
-// RENDER COURSE
-// ===============================
 
 function renderCourse(courseId) {
     let course = courses.find(function(c) {
@@ -602,10 +432,6 @@ function renderCourse(courseId) {
 }
 
 
-// ===============================
-// FORM SUBMISSION EVENTS
-// ===============================
-
 app.addEventListener("submit", function(event) {
     event.preventDefault();
 
@@ -625,9 +451,6 @@ app.addEventListener("submit", function(event) {
 });
 
 
-// ===============================
-// BUTTON CLICK EVENTS
-// ===============================
 
 app.addEventListener("click", function(event) {
     let button = event.target.closest(".open-course");
@@ -643,9 +466,6 @@ app.addEventListener("click", function(event) {
 });
 
 
-// ===============================
-// CHECKBOX AND DROPDOWN EVENTS
-// ===============================
 
 app.addEventListener("change", function(event) {
     if (event.target.classList.contains("topic-checkbox")) {
@@ -671,9 +491,6 @@ app.addEventListener("change", function(event) {
 });
 
 
-// ===============================
-// QUICK NOTE INPUT EVENT
-// ===============================
 
 app.addEventListener("input", function(event) {
     if (event.target.classList.contains("topic-note")) {
@@ -686,8 +503,7 @@ app.addEventListener("input", function(event) {
 });
 
 
-// ===============================
-// INITIAL WEBSITE LOAD
-// ===============================
+welcomePage.style.display = "flex";
 
-createWelcomePage();
+// Hide the dashboard until Get Started is clicked
+app.style.display = "none";
