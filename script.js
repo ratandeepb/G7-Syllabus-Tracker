@@ -1,22 +1,28 @@
+
 const STORAGE_KEY = "g7_syllabus_tracker";
+
 let courses = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
 let activeCourseId = null;
 let activeFilter = "all";
+
 const app = document.getElementById("app");
-const welcomePage = document.getElementById("welcome-page");
+
 function startApp() {
-    welcomePage.style.display = "none";
-    app.style.display = "block";
+    document.getElementById("welcome-page").style.display = "none";
+    app.style.display = "flex";
+    document.getElementById("site-footer").style.display = "block";
 
     renderDashboard();
 }
+
 function saveData() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(courses));
 }
+
 function generateId() {
-    return Date.now().toString() +
-        Math.random().toString().slice(2, 7);
+    return Date.now().toString() + Math.random().toString().slice(2, 7);
 }
+
 function calculateProgress(course) {
     let totalTopics = 0;
     let completedTopics = 0;
@@ -34,9 +40,7 @@ function calculateProgress(course) {
     let percentage = 0;
 
     if (totalTopics > 0) {
-        percentage = Math.round(
-            (completedTopics / totalTopics) * 100
-        );
+        percentage = Math.round((completedTopics / totalTopics) * 100);
     }
 
     return {
@@ -71,10 +75,8 @@ function createCourse(name) {
     courses.push(course);
 
     saveData();
-
     renderDashboard();
 }
-
 
 function addTopic(courseId, unitId, topicName) {
     if (topicName.trim() === "") {
@@ -109,10 +111,8 @@ function addTopic(courseId, unitId, topicName) {
     unit.topics.push(topic);
 
     saveData();
-
     renderCourse(courseId);
 }
-
 
 function toggleTopic(courseId, topicId) {
     let course = courses.find(function(c) {
@@ -135,7 +135,6 @@ function toggleTopic(courseId, topicId) {
     }
 
     saveData();
-
     renderCourse(courseId);
 }
 
@@ -159,9 +158,9 @@ function updateDifficulty(courseId, topicId, difficulty) {
     }
 
     saveData();
-
     renderCourse(courseId);
 }
+
 function updateNote(courseId, topicId, note) {
     let course = courses.find(function(c) {
         return c.id === courseId;
@@ -210,7 +209,6 @@ function getFilteredTopics(topics) {
     return topics;
 }
 
-
 function escapeHTML(value) {
     return String(value).replace(/[&<>"']/g, function(character) {
         let entities = {
@@ -230,7 +228,7 @@ function renderDashboard() {
 
     let html = `
         <header class="app-header">
-            <h1>SyllabusTracker</h1>
+            <h1>Syllabus Tracker</h1>
             <p>Organize your learning. Track your progress.</p>
         </header>
 
@@ -279,8 +277,7 @@ function renderDashboard() {
                     / ${progress.totalTopics} topics completed
                 </p>
 
-                <button class="open-course"
-                    data-course="${course.id}">
+                <button class="open-course" data-course="${course.id}">
                     Open Course
                 </button>
             </article>
@@ -294,7 +291,6 @@ function renderDashboard() {
 
     app.innerHTML = html;
 }
-
 
 function renderCourse(courseId) {
     let course = courses.find(function(c) {
@@ -311,9 +307,7 @@ function renderCourse(courseId) {
     let progress = calculateProgress(course);
 
     let html = `
-        <button id="back-dashboard">
-            ← Back to Dashboard
-        </button>
+        <button id="back-dashboard">← Back to Dashboard</button>
 
         <header class="course-header">
             <h1>${escapeHTML(course.name)}</h1>
@@ -346,7 +340,6 @@ function renderCourse(courseId) {
 
     for (let i = 0; i < course.units.length; i++) {
         let unit = course.units[i];
-
         let visibleTopics = getFilteredTopics(unit.topics);
 
         html += `
@@ -376,7 +369,6 @@ function renderCourse(courseId) {
 
             html += `
                 <article class="topic-card">
-
                     <label class="topic-title">
                         <input
                             type="checkbox"
@@ -415,7 +407,6 @@ function renderCourse(courseId) {
                         data-topic="${topic.id}"
                         placeholder="Write formulas or textbook references..."
                     >${escapeHTML(topic.note)}</textarea>
-
                 </article>
             `;
         }
@@ -431,26 +422,21 @@ function renderCourse(courseId) {
     document.getElementById("topic-filter").value = activeFilter;
 }
 
-
 app.addEventListener("submit", function(event) {
     event.preventDefault();
 
     if (event.target.id === "course-form") {
         let name = document.getElementById("course-name").value;
-
         createCourse(name);
     }
 
     if (event.target.classList.contains("topic-form")) {
         let unitId = event.target.dataset.unit;
-
         let topicName = event.target.elements.topicName.value;
 
         addTopic(activeCourseId, unitId, topicName);
     }
 });
-
-
 
 app.addEventListener("click", function(event) {
     let button = event.target.closest(".open-course");
@@ -464,8 +450,6 @@ app.addEventListener("click", function(event) {
         renderDashboard();
     }
 });
-
-
 
 app.addEventListener("change", function(event) {
     if (event.target.classList.contains("topic-checkbox")) {
@@ -485,12 +469,9 @@ app.addEventListener("change", function(event) {
 
     if (event.target.id === "topic-filter") {
         activeFilter = event.target.value;
-
         renderCourse(activeCourseId);
     }
 });
-
-
 
 app.addEventListener("input", function(event) {
     if (event.target.classList.contains("topic-note")) {
@@ -501,9 +482,3 @@ app.addEventListener("input", function(event) {
         );
     }
 });
-
-
-welcomePage.style.display = "flex";
-
-// Hide the dashboard until Get Started is clicked
-app.style.display = "none";
