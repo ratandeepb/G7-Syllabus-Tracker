@@ -594,26 +594,160 @@ body {
     margin: 5px 0;
 }
 
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+}
+
+body {
+    min-height: 100vh;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+}
+
+#welcome-page {
+    flex: 1 0 auto;
+    width: 100% !important;
+    max-width: none !important;
+    min-height: calc(100vh - 150px) !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    margin: 0 !important;
+    padding: 30px 20px !important;
+
+    background: aliceblue !important;
+    border: none !important;
+    border-radius: 0 !important;
+}
+
+#welcome-page .welcome-content {
+    display: block !important;
+
+    width: 100% !important;
+    max-width: 700px !important;
+
+    margin: 0 auto !important;
+    padding: 35px !important;
+
+    text-align: center !important;
+
+    background: white !important;
+    border: 2px solid lightsteelblue !important;
+    border-radius: 15px !important;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+#welcome-page .logo {
+    width: 65px !important;
+    height: 65px !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    margin: 0 auto 20px !important;
+
+    background: midnightblue !important;
+    color: white !important;
+
+    border-radius: 15px !important;
+
+    font-size: 24px !important;
+    font-weight: 800 !important;
+}
+
+#welcome-page h1 {
+    width: 100% !important;
+
+    color: midnightblue !important;
+    font-size: clamp(1.8em, 4vw, 2.6em) !important;
+
+    letter-spacing: 1px !important;
+    text-transform: none !important;
+    text-shadow: none !important;
+
+    text-align: center !important;
+
+    margin: 0 0 15px !important;
+}
+
+#welcome-page p {
+    color: dimgray !important;
+    font-size: 1.1em !important;
+
+    text-align: center !important;
+
+    margin: 10px 0 25px !important;
+}
+
+#welcome-page button {
+    display: inline-block !important;
+
+    width: auto !important;
+
+    margin: 0 auto !important;
+    padding: 13px 30px !important;
+
+    background: midnightblue !important;
+    color: white !important;
+
+    font-size: 1.05em !important;
+    font-weight: bold !important;
+
+    border: none !important;
+    border-radius: 8px !important;
+}
+
+#welcome-page button:hover {
+    background: orange !important;
+    color: black !important;
+}
+
+#app {
+    flex: 1 0 auto;
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.site-footer {
+    flex: 0 0 auto;
+
+    width: 100% !important;
+    margin: 0 !important;
+
+    background: navy !important;
+    color: white !important;
+
+    text-align: center !important;
+
+    padding: 20px !important;
+    border-top: 5px solid orange !important;
+}
+
+.site-footer p {
+    text-align: center !important;
+    margin: 5px 0 !important;
+}
+
 @media (max-width: 600px) {
     #welcome-page {
-        min-height: 65vh;
-        padding: 20px 12px;
+        min-height: calc(100vh - 150px) !important;
+        padding: 20px 12px !important;
     }
 
-    .welcome-content {
-        padding: 25px 18px;
+    #welcome-page .welcome-content {
+        padding: 25px 18px !important;
     }
 
-    .welcome-content h1 {
-        font-size: 1.8em;
-        letter-spacing: 0;
-    }
-
-    .welcome-content p {
-        font-size: 1em;
-    }
-
-    .welcome-content button {
-        width: 100%;
+    #welcome-page button {
+        width: 100% !important;
     }
 }
