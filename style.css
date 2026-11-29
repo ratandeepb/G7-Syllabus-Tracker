@@ -1,15 +1,24 @@
+
 * {
     box-sizing: border-box;
 }
 
+html,
 body {
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
     font-family: "Segoe UI", Arial, Helvetica, sans-serif;
     font-size: 16px;
     line-height: 1.6;
     color: darkslategray;
     background: aliceblue;
-    margin: 0;
-    padding: 0;
 }
 
 main {
@@ -20,6 +29,7 @@ main {
 }
 
 #app {
+    flex: 1;
     width: 100%;
     max-width: 800px;
     min-height: 60vh;
@@ -40,12 +50,6 @@ header,
     margin-bottom: 15px;
 }
 
-body > header {
-    max-width: none;
-    border-radius: 0;
-    margin-bottom: 0;
-}
-
 header h1,
 .app-header h1,
 .course-header h1 {
@@ -53,7 +57,7 @@ header h1,
     letter-spacing: 3px;
     text-transform: uppercase;
     text-shadow: 2px 2px 5px black;
-    margin: 0 0 10px 0;
+    margin: 0 0 10px;
     overflow-wrap: break-word;
     word-break: break-word;
 }
@@ -71,7 +75,7 @@ header p,
 .app-header p,
 .course-header p {
     font-size: 1.1em;
-    margin: 10px 0 0 0;
+    margin: 10px 0 0;
 }
 
 section {
@@ -91,14 +95,6 @@ section h2 {
     letter-spacing: 2px;
     text-decoration: underline orange 3px;
     margin-top: 0;
-}
-
-hr {
-    width: 60%;
-    border-style: dashed;
-    border-width: 1px;
-    border-color: lightsteelblue;
-    margin: 10px auto;
 }
 
 label {
@@ -289,7 +285,8 @@ select:hover {
     margin-bottom: 10px;
 }
 
-.topic-note {
+.topic-note,
+.quick-notes {
     width: 100%;
     min-height: 70px;
     padding: 10px;
@@ -300,7 +297,8 @@ select:hover {
     background-color: cornsilk;
 }
 
-.topic-note:focus {
+.topic-note:focus,
+.quick-notes:focus {
     border-style: solid;
     background-color: white;
     outline: none;
@@ -340,22 +338,6 @@ legend {
     padding: 5px 15px;
     border-radius: 15px;
     font-weight: bold;
-}
-
-.quick-notes {
-    width: 100%;
-    padding: 10px;
-    margin-top: 5px;
-    border: 2px dotted slateblue;
-    border-radius: 6px;
-    font-family: inherit;
-    background-color: cornsilk;
-}
-
-.quick-notes:focus {
-    border-style: solid;
-    background-color: white;
-    outline: none;
 }
 
 ul {
@@ -403,28 +385,98 @@ a:active {
     color: red;
 }
 
-footer {
+#welcome-page {
+    flex: 1;
+    width: 100%;
+    max-width: none;
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 30px 20px;
+    background: aliceblue;
+    border: none;
+    border-radius: 0;
+}
+
+.welcome-content {
+    width: 100%;
+    max-width: 700px;
+    margin: auto;
+    padding: 35px;
+    text-align: center;
+    background: white;
+    border: 2px solid lightsteelblue;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+.welcome-content .logo {
+    width: 65px;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
     background: midnightblue;
+    color: white;
+    border-radius: 15px;
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.welcome-content h1 {
+    color: midnightblue;
+    font-size: clamp(1.8em, 4vw, 2.6em);
+    letter-spacing: 1px;
+    text-transform: none;
+    text-shadow: none;
+    text-align: center;
+    margin: 0 0 15px;
+}
+
+.welcome-content p {
+    color: dimgray;
+    font-size: 1.1em;
+    line-height: 1.7;
+    text-align: center;
+    margin: 10px 0 25px;
+}
+
+.welcome-content button {
+    display: inline-block;
+    width: auto;
+    margin: 0 auto;
+    padding: 13px 30px;
+    background: midnightblue;
+    color: white;
+    font-size: 1.05em;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+}
+
+.welcome-content button:hover {
+    background: orange;
+    color: black;
+}
+
+.site-footer {
+    flex: 0 0 auto;
+    width: 100%;
+    margin: 0;
+    background: navy;
     color: white;
     text-align: center;
     padding: 20px;
     border-top: 5px solid orange;
-}
-
-footer p {
-    margin: 5px 0;
-}
-
-.site-footer {
-    background: navy;
     font-size: 0.9em;
 }
 
-body > p {
+.site-footer p {
     text-align: center;
-    font-weight: bold;
-    color: midnightblue;
-    margin: 10px 0;
+    margin: 5px 0;
 }
 
 @media (max-width: 600px) {
@@ -479,275 +531,26 @@ body > p {
         margin-left: 0;
         margin-top: 8px;
     }
-}
 
-html,
-body {
-    min-height: 100%;
-    margin: 0;
-}
-
-body {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-}
-
-#welcome-page {
-    flex: 1;
-    width: 100%;
-    max-width: none;
-    min-height: 70vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-sizing: border-box;
-    padding: 40px 20px;
-    margin: 0;
-    background: transparent;
-    border: none;
-    border-radius: 0;
-}
-
-.welcome-content {
-    width: 100%;
-    max-width: 700px;
-    margin: 0 auto;
-    padding: 35px;
-    box-sizing: border-box;
-    text-align: center;
-    background: white;
-    border: 2px solid lightsteelblue;
-    border-radius: 15px;
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
-}
-
-.welcome-content .logo {
-    width: 65px;
-    height: 65px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0 auto 20px;
-    background: midnightblue;
-    color: white;
-    border-radius: 15px;
-    font-size: 24px;
-    font-weight: 800;
-}
-
-.welcome-content h1 {
-    color: midnightblue;
-    font-size: clamp(1.8em, 4vw, 2.6em);
-    letter-spacing: 1px;
-    text-transform: none;
-    text-shadow: none;
-    margin: 0 0 15px;
-}
-
-.welcome-content p {
-    color: dimgray;
-    font-size: 1.1em;
-    line-height: 1.7;
-    margin: 10px 0 25px;
-}
-
-.welcome-content button {
-    background: midnightblue;
-    color: white;
-    padding: 13px 30px;
-    font-size: 1.05em;
-    font-weight: bold;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.welcome-content button:hover {
-    background: orange;
-    color: black;
-    transform: translateY(-2px);
-}
-
-#app {
-    flex: 1;
-    width: 100%;
-    max-width: 800px;
-    min-height: 60vh;
-    margin: 0 auto;
-}
-
-.site-footer {
-    width: 100%;
-    margin-top: auto;
-    box-sizing: border-box;
-    background: navy;
-    color: white;
-    text-align: center;
-    padding: 20px;
-    border-top: 5px solid orange;
-    font-size: 0.9em;
-}
-
-.site-footer p {
-    margin: 5px 0;
-}
-
-html,
-body {
-    width: 100%;
-    min-height: 100%;
-    margin: 0;
-}
-
-body {
-    min-height: 100vh;
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: stretch !important;
-}
-
-#welcome-page {
-    flex: 1 0 auto;
-    width: 100% !important;
-    max-width: none !important;
-    min-height: calc(100vh - 150px) !important;
-
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-
-    margin: 0 !important;
-    padding: 30px 20px !important;
-
-    background: aliceblue !important;
-    border: none !important;
-    border-radius: 0 !important;
-}
-
-#welcome-page .welcome-content {
-    display: block !important;
-
-    width: 100% !important;
-    max-width: 700px !important;
-
-    margin: 0 auto !important;
-    padding: 35px !important;
-
-    text-align: center !important;
-
-    background: white !important;
-    border: 2px solid lightsteelblue !important;
-    border-radius: 15px !important;
-
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
-}
-
-#welcome-page .logo {
-    width: 65px !important;
-    height: 65px !important;
-
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-
-    margin: 0 auto 20px !important;
-
-    background: midnightblue !important;
-    color: white !important;
-
-    border-radius: 15px !important;
-
-    font-size: 24px !important;
-    font-weight: 800 !important;
-}
-
-#welcome-page h1 {
-    width: 100% !important;
-
-    color: midnightblue !important;
-    font-size: clamp(1.8em, 4vw, 2.6em) !important;
-
-    letter-spacing: 1px !important;
-    text-transform: none !important;
-    text-shadow: none !important;
-
-    text-align: center !important;
-
-    margin: 0 0 15px !important;
-}
-
-#welcome-page p {
-    color: dimgray !important;
-    font-size: 1.1em !important;
-
-    text-align: center !important;
-
-    margin: 10px 0 25px !important;
-}
-
-#welcome-page button {
-    display: inline-block !important;
-
-    width: auto !important;
-
-    margin: 0 auto !important;
-    padding: 13px 30px !important;
-
-    background: midnightblue !important;
-    color: white !important;
-
-    font-size: 1.05em !important;
-    font-weight: bold !important;
-
-    border: none !important;
-    border-radius: 8px !important;
-}
-
-#welcome-page button:hover {
-    background: orange !important;
-    color: black !important;
-}
-
-#app {
-    flex: 1 0 auto;
-    width: 100%;
-    max-width: 800px;
-    margin: 0 auto;
-}
-
-.site-footer {
-    flex: 0 0 auto;
-
-    width: 100% !important;
-    margin: 0 !important;
-
-    background: navy !important;
-    color: white !important;
-
-    text-align: center !important;
-
-    padding: 20px !important;
-    border-top: 5px solid orange !important;
-}
-
-.site-footer p {
-    text-align: center !important;
-    margin: 5px 0 !important;
-}
-
-@media (max-width: 600px) {
     #welcome-page {
-        min-height: calc(100vh - 150px) !important;
-        padding: 20px 12px !important;
+        min-height: 65vh;
+        padding: 20px 12px;
     }
 
-    #welcome-page .welcome-content {
-        padding: 25px 18px !important;
+    .welcome-content {
+        padding: 25px 18px;
     }
 
-    #welcome-page button {
-        width: 100% !important;
+    .welcome-content h1 {
+        font-size: 1.8em;
+        letter-spacing: 0;
+    }
+
+    .welcome-content p {
+        font-size: 1em;
+    }
+
+    .welcome-content button {
+        width: 100%;
     }
 }
